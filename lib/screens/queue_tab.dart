@@ -374,6 +374,14 @@ class _QueueTabState extends ConsumerState<QueueTab> {
   /// through this forwarder.
   void _setState(VoidCallback fn) => setState(fn);
 
+  void _resetLibraryPaging() {
+    _pageRefresh++;
+    _pager.resetPaging();
+    _filterDataByMode.clear();
+    _loadedSongsByMode.clear();
+    _navigationByMode.clear();
+  }
+
   void _handleLibraryGridPinchStart() {
     _libraryGridPinchStartExtent = _libraryGridExtent.value;
   }
@@ -915,9 +923,7 @@ class _QueueTabState extends ConsumerState<QueueTab> {
           if (ids.isEmpty)
             SliverFillRemaining(
               hasScrollBody: false,
-              child: Center(
-                child: Text(context.l10n.libraryNoActiveDownloads),
-              ),
+              child: Center(child: Text(context.l10n.libraryNoActiveDownloads)),
             ),
           const NavBarSliverSpacer(),
         ],
@@ -1186,8 +1192,7 @@ class _QueueTabState extends ConsumerState<QueueTab> {
       required NestedScrollViewHeaderSliversBuilder headerSliverBuilder,
       required Widget body,
     }) {
-      final groupToolbar =
-          widget.librarySection != null && context.isMornye;
+      final groupToolbar = widget.librarySection != null && context.isMornye;
       final scroll = NestedScrollView(
         key: _libraryScrollKey,
         controller: _libraryScrollController,

@@ -204,8 +204,6 @@ class PlatformBridge {
       StreamController<void>.broadcast();
   static final StreamController<String> _libraryFolderChangeEvents =
       StreamController<String>.broadcast();
-  static final _localPlayerRequests =
-      StreamController<Map<String, dynamic>>.broadcast();
   static bool _backendEventHandlerInstalled = false;
 
   /// The Rust backend answers on Android through the MethodChannel, with
@@ -263,17 +261,6 @@ class PlatformBridge {
   static Future<String?> consumeVerificationNotification() =>
       _channel.invokeMethod<String>('consumeVerificationNotification');
 
-  static Stream<Map<String, dynamic>> localPlayerRequests() =>
-      _events(_localPlayerRequests);
-
-  static Future<void> startLocalPlayer(String digest, String session) =>
-      _invokeVoid('localPlayerStart', {'digest': digest, 'session': session});
-
-  static Future<void> stopLocalPlayer() => _invokeVoid('localPlayerStop');
-
-  static Future<void> replyLocalPlayer(int id, Object? result) =>
-      _invokeVoid('localPlayerReply', {'id': id, 'result': result});
-
   static void _ensureBackendEventHandler() {
     if (_backendEventHandlerInstalled) return;
     _backendEventHandlerInstalled = true;
@@ -315,14 +302,6 @@ class PlatformBridge {
           final args = call.arguments;
           final root = args is Map ? args['root']?.toString() ?? '' : '';
           if (root.isNotEmpty) _libraryFolderChangeEvents.add(root);
-          return null;
-        case 'localPlayerRequest':
-          final args = call.arguments;
-          if (args is Map) {
-            _localPlayerRequests.add(
-              args.map((key, value) => MapEntry(key.toString(), value)),
-            );
-          }
           return null;
         case 'extensionVerificationNotificationTapped':
           _verificationNotificationEvents.add(null);

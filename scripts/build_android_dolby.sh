@@ -12,11 +12,19 @@ work="$output/work"
 java="$output/java/androidx/media3/decoder/ffmpeg"
 mkdir -p "$work" "$java"
 
+sha256_file() {
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "$1" | cut -d' ' -f1
+    else
+        shasum -a 256 "$1" | cut -d' ' -f1
+    fi
+}
+
 fetch() {
     local url=$1 dest=$2 expected=$3
-    if [[ ! -f "$dest" ]] || [[ "$(shasum -a 256 "$dest" | cut -d' ' -f1)" != "$expected" ]]; then
+    if [[ ! -f "$dest" ]] || [[ "$(sha256_file "$dest")" != "$expected" ]]; then
         curl -fLsS --retry 3 "$url" -o "$dest.part"
-        [[ "$(shasum -a 256 "$dest.part" | cut -d' ' -f1)" == "$expected" ]] || {
+        [[ "$(sha256_file "$dest.part")" == "$expected" ]] || {
             echo "Checksum mismatch for $url" >&2
             exit 1
         }

@@ -12,7 +12,6 @@ import 'package:mornye/models/home_pin.dart';
 import 'package:mornye/models/library_layout.dart';
 import 'package:mornye/models/unified_library_item.dart';
 import 'package:mornye/providers/download_queue_provider.dart';
-import 'package:mornye/models/library_source.dart';
 import 'package:mornye/providers/library_browse_provider.dart';
 import 'package:mornye/providers/library_genres_provider.dart';
 import 'package:mornye/providers/library_source_provider.dart';
@@ -134,7 +133,6 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
   /// The desktop album a press selected, ringed in the accent color.
   String? _selectedAlbum;
 
-
   /// Width of the split's artist list.
   static const _artistListWidth = 300.0;
 
@@ -151,7 +149,6 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
 
   /// The split list's shown row, kept in view as the arrow keys move it.
   final _shownRowKey = GlobalKey();
-
 
   /// The artist the split's detail pane shows: the chosen one, else the
   /// first; null on All Artists.
@@ -211,10 +208,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(
-      onStateChange: (_) {
-      },
-    );
+    _lifecycle = AppLifecycleListener(onStateChange: (_) {});
     _sort = _overview || _recent
         ? 'latest'
         : _artists || _genres
@@ -558,7 +552,8 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     };
     if (step == 0) return KeyEventResult.ignored;
     final names = [for (final row in _rows) row.artist];
-    final at = names.indexOf(_shownArtist(context));
+    final shown = _shownArtist(context);
+    final at = shown == null ? -1 : names.indexOf(shown);
     final next = (at + step).clamp(0, names.length - 1);
     if (names.isEmpty || next == at) return KeyEventResult.handled;
     setState(() => _selectedArtist = names[next]);
@@ -610,29 +605,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     BuildContext buttonContext,
     List<(String, String, IconData)> options,
     String current,
-  ) {
-    const Rect? position = null;
-    if (position == null) return null;
-    final chosen = Completer<String?>();
-    showContextMenu(
-      buttonContext,
-      position: position,
-      groups: [
-        [
-          for (final option in options)
-            ContextMenuAction(
-              icon: option.$3,
-              label: option.$2,
-              checked: option.$1 == current,
-              onSelected: () => chosen.complete(option.$1),
-            ),
-        ],
-      ],
-    ).whenComplete(() {
-      if (!chosen.isCompleted) chosen.complete(null);
-    });
-    return chosen.future;
-  }
+  ) => null;
 
   Future<void> _chooseSort(BuildContext buttonContext) async {
     final options = [
@@ -736,15 +709,6 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
     _scroll.jumpTo(0);
   }
 
-  IconData _sourceIcon(LibrarySourceOption option) => option.folder
-      ? Icons.folder_outlined
-      : switch (option.value) {
-          LibrarySource.onDevice => Icons.devices,
-          LibrarySource.downloaded => Icons.download_outlined,
-          LibrarySource.local => Icons.folder_copy_outlined,
-          _ => Icons.library_music_outlined,
-        };
-
   /// Albums' filters: the Library's source, which Songs, Artists and the
   /// search share, then the albums to show. Each applies on tap.
   Future<void> _chooseFilters(BuildContext buttonContext) async {
@@ -762,103 +726,70 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
       ),
     ];
     // (true, value) picks a source, (false, value) the albums to show.
-    final (bool, String?)? selected;
-    const Rect? position = null;
-    if (position != null) {
-      final chosen = Completer<(bool, String?)?>();
-      showContextMenu(
-        buttonContext,
-        position: position,
-        groups: [
-          [
-            for (final option in sources)
-              ContextMenuAction(
-                icon: _sourceIcon(option),
-                label: librarySourceOptionText(l10n, option),
-                checked: option.value == source,
-                // A folder that is away has no songs to show.
-                onSelected: option.available
-                    ? () => chosen.complete((true, option.value))
-                    : null,
+    final (bool, String?)? selected =
+        await showAppScrollableBottomSheet<(bool, String?)>(
+          context: context,
+          title: l10n.libraryFilterTitle,
+          builder: (sheetContext, controller) {
+            Widget heading(String text) => Padding(
+              padding: EdgeInsets.fromLTRB(
+                sheetContext.tokens.gapXl,
+                12,
+                sheetContext.tokens.gapXl,
+                4,
               ),
-          ],
-          [
-            for (final option in albums)
-              ContextMenuAction(
-                icon: option.$3,
-                label: option.$2,
-                checked: option.$1 == completeness,
-                onSelected: () => chosen.complete((false, option.$1)),
+              child: Text(
+                text,
+                style: Theme.of(
+                  sheetContext,
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
               ),
-          ],
-        ],
-      ).whenComplete(() {
-        if (!chosen.isCompleted) chosen.complete(null);
-      });
-      selected = await chosen.future;
-    } else {
-      selected = await showAppScrollableBottomSheet<(bool, String?)>(
-        context: context,
-        title: l10n.libraryFilterTitle,
-        builder: (sheetContext, controller) {
-          Widget heading(String text) => Padding(
-            padding: EdgeInsets.fromLTRB(
-              sheetContext.tokens.gapXl,
-              12,
-              sheetContext.tokens.gapXl,
-              4,
-            ),
-            child: Text(
-              text,
-              style: Theme.of(
-                sheetContext,
-              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-            ),
-          );
-          return SingleChildScrollView(
-            key: const ValueKey('library-album-filters'),
-            controller: controller,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                heading(l10n.libraryFilterSource),
-                AppSheetOptions(
-                  children: [
-                    for (final option in sources)
-                      if (option.available)
+            );
+            return SingleChildScrollView(
+              key: const ValueKey('library-album-filters'),
+              controller: controller,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  heading(l10n.libraryFilterSource),
+                  AppSheetOptions(
+                    children: [
+                      for (final option in sources)
+                        if (option.available)
+                          AppSheetOption.choice(
+                            title: Text(option.label),
+                            selected: option.value == source,
+                            onTap: () => Navigator.pop(sheetContext, (
+                              true,
+                              option.value,
+                            )),
+                          )
+                        else
+                          AppSheetOption(
+                            title: Text(option.label),
+                            subtitle: Text(l10n.librarySourceNotAvailable),
+                            enabled: false,
+                          ),
+                    ],
+                  ),
+                  heading(l10n.historyFilterAlbums),
+                  AppSheetOptions(
+                    children: [
+                      for (final option in albums)
                         AppSheetOption.choice(
-                          title: Text(option.label),
-                          selected: option.value == source,
+                          title: Text(option.$2),
+                          selected: option.$1 == completeness,
                           onTap: () =>
-                              Navigator.pop(sheetContext, (true, option.value)),
-                        )
-                      else
-                        AppSheetOption(
-                          title: Text(option.label),
-                          subtitle: Text(l10n.librarySourceNotAvailable),
-                          enabled: false,
+                              Navigator.pop(sheetContext, (false, option.$1)),
                         ),
-                  ],
-                ),
-                heading(l10n.historyFilterAlbums),
-                AppSheetOptions(
-                  children: [
-                    for (final option in albums)
-                      AppSheetOption.choice(
-                        title: Text(option.$2),
-                        selected: option.$1 == completeness,
-                        onTap: () =>
-                            Navigator.pop(sheetContext, (false, option.$1)),
-                      ),
-                  ],
-                ),
-              ],
-            ),
-          );
-        },
-      );
-    }
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
+        );
     if (!mounted || selected == null) return;
     final (isSource, value) = selected;
     if (isSource) {
@@ -1421,9 +1352,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                       );
                       final leading = _genres
                           ? ClipRRect(
-                              borderRadius: BorderRadius.circular(
-                                8,
-                              ),
+                              borderRadius: BorderRadius.circular(8),
                               child: artwork,
                             )
                           : ClipOval(child: artwork);
@@ -1466,22 +1395,19 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
                                   ),
                               ],
                             ),
-                                child: ListTile(
-                                    contentPadding: EdgeInsets.symmetric(
-                                      horizontal:
-                                          mornyePageMargin() + listInset,
-                                      vertical: 8,
-                                    ),
-                                    leading: leading,
-                                    title: Text(name),
-                                    subtitle: Text(
-                                      context.l10n.queueTrackCount(
-                                        entry.trackCount,
-                                      ),
-                                    ),
-                                    trailing: const Icon(Icons.chevron_right),
-                                    onTap: open,
-                                  ),
+                            child: ListTile(
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: mornyePageMargin() + listInset,
+                                vertical: 8,
+                              ),
+                              leading: leading,
+                              title: Text(name),
+                              subtitle: Text(
+                                context.l10n.queueTrackCount(entry.trackCount),
+                              ),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: open,
+                            ),
                           ),
                           Divider(
                             height: 1,
@@ -1741,7 +1667,7 @@ class _MornyeLibraryScreenState extends ConsumerState<MornyeLibraryScreen>
         selected: false,
         child: TvTapTarget(
           behavior: HitTestBehavior.opaque,
-          onTap: open,
+          onTap: () => _openAlbum(entry),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

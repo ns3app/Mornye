@@ -110,8 +110,6 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
   autoBackupFolder: json['autoBackupFolder'] as String? ?? '',
   autoBackupFolderLabel: json['autoBackupFolderLabel'] as String? ?? '',
   autoBackupFolderBookmark: json['autoBackupFolderBookmark'] as String? ?? '',
-  discordRichPresenceEnabled:
-      json['discordRichPresenceEnabled'] as bool? ?? false,
   usbBitPerfect: json['usbBitPerfect'] as bool? ?? false,
   usbDirect: json['usbDirect'] as bool? ?? false,
   usbDsdOverPcm: json['usbDsdOverPcm'] as bool? ?? false,
@@ -300,7 +298,6 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
   localLibraryShowDuplicates:
       json['localLibraryShowDuplicates'] as bool? ?? true,
   localLibraryAutoScan: json['localLibraryAutoScan'] as String? ?? 'off',
-  linkHideDisconnectedSongs: json['linkHideDisconnectedSongs'] as bool? ?? true,
   hasCompletedTutorial: json['hasCompletedTutorial'] as bool? ?? false,
   lyricsProviders:
       (json['lyricsProviders'] as List<dynamic>?)
@@ -405,7 +402,6 @@ Map<String, dynamic> _$AppSettingsToJson(
   'autoBackupFolder': instance.autoBackupFolder,
   'autoBackupFolderLabel': instance.autoBackupFolderLabel,
   'autoBackupFolderBookmark': instance.autoBackupFolderBookmark,
-  'discordRichPresenceEnabled': instance.discordRichPresenceEnabled,
   'usbBitPerfect': instance.usbBitPerfect,
   'usbDirect': instance.usbDirect,
   'usbDsdOverPcm': instance.usbDsdOverPcm,
@@ -527,7 +523,6 @@ Map<String, dynamic> _$AppSettingsToJson(
   'localLibraryBookmark': instance.localLibraryBookmark,
   'localLibraryShowDuplicates': instance.localLibraryShowDuplicates,
   'localLibraryAutoScan': instance.localLibraryAutoScan,
-  'linkHideDisconnectedSongs': instance.linkHideDisconnectedSongs,
   'hasCompletedTutorial': instance.hasCompletedTutorial,
   'lyricsProviders': instance.lyricsProviders,
   'lyricsPreferBestTiming': instance.lyricsPreferBestTiming,

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:sqflite/sqflite.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
+import 'package:mornye/services/history_maintenance.dart';
 import 'package:mornye/services/history_row_mapper.dart';
 import 'package:mornye/services/history_schema.dart';
 import 'package:mornye/utils/isrc_utils.dart' as isrc;
@@ -265,7 +266,7 @@ class HistoryDatabase {
   }
 
   Map<String, dynamic> _dbRowToJson(Map<String, dynamic> row) =>
-      HistoryRowMapper.dbRowToJson(row, row['file_path'] as String?);
+      HistoryRowMapper.dbRowToJson(row, row['file_path'] as String? ?? '');
 
   Future<void> upsert(Map<String, dynamic> json) async {
     final db = await database;
