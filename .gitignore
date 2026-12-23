@@ -1,0 +1,59 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Editors and local assistants
+.idea/
+.vscode/
+*.iml
+
+# Flutter and Dart
+.dart_tool/
+.fvm/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+/build/
+/coverage/
+*.apk
+*.aab
+
+# Generated from lib/l10n/arb by `dart scripts/gen_l10n.dart`.
+/lib/l10n/app_localizations*.dart
+
+# Android build state and signing material
+/android/.gradle/
+/android/.kotlin/
+/android/app/build/
+/android/build/
+/android/app/libs/*.aar
+/android/app/libs/*-sources.jar
+/android/local.properties
+/android/*.iml
+/android/key.properties
+/android/*.jks
+/android/*.keystore
+/android/app/*.jks
+
+# Android build outputs from vendored Flutter plugins
+/third_party/**/android/.gradle/
+/third_party/**/android/build/
+
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+
+# Temporary files and logs
+/.tmp/
+nul
+NUL
+*.bak
+*.orig
+*.swp
+*.tmp
+*.log
+
+# Rust backend build outputs and generated bindings
+/rust_backend/target/
