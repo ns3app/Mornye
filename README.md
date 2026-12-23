@@ -1,5 +1,7 @@
 # Mornye Android (Full)
 
+![Mornye](assets/brand/logo/ns3-banner.png)
+
 Mornye music app ka complete Android project: Flutter frontend aur Rust backend ek hi
 repository me, taaki APK seedha yahin se build ho.
 
