@@ -403,7 +403,7 @@ abstract class Scrobbler<S extends ScrobbleAccount> extends ChangeNotifier {
         started: started,
       ),
     );
-    // Last.fm ignores timestamps older than two weeks. Bound disk usage too.
+    // Drop listens older than two weeks, and bound disk usage too.
     final oldest = _now().subtract(const Duration(days: 14));
     _queue.removeWhere((entry) => entry.started.isBefore(oldest));
     if (_queue.length > 2000) _queue.removeRange(0, _queue.length - 2000);

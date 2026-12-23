@@ -377,23 +377,6 @@ class SettingsSearchCatalog {
          [
            SettingsSearchEntry(
              icon: Icons.history_rounded,
-             title: 'Last.fm',
-             subtitle: l10n.lastfmDescription,
-             keywords: const [
-               'lastfm',
-               'scrobble',
-               'scrobbling',
-               'now playing',
-             ],
-           ),
-           SettingsSearchEntry(
-             icon: Icons.history_rounded,
-             title: 'Libre.fm',
-             subtitle: l10n.scrobbleServiceDescription('Libre.fm'),
-             keywords: const ['librefm', 'libre fm', 'scrobble', 'scrobbling'],
-           ),
-           SettingsSearchEntry(
-             icon: Icons.history_rounded,
              title: 'ListenBrainz',
              subtitle: l10n.scrobbleServiceDescription('ListenBrainz'),
              keywords: const [

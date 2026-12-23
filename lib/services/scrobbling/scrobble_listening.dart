@@ -3,8 +3,7 @@ import 'dart:math';
 import 'package:audio_service/audio_service.dart';
 
 /// What every scrobbling service is told about a song. The saved form keeps
-/// the Last.fm parameter names so queues written before other services
-/// existed still load.
+/// the original JSON keys so queues written by earlier versions still load.
 class ScrobbleTrack {
   const ScrobbleTrack({
     required this.title,
@@ -35,16 +34,11 @@ class ScrobbleTrack {
   final String? isrc;
   final int? trackNumber;
 
-  /// The fields Last.fm-compatible services receive.
-  Map<String, String> get lastfmParameters => {
+  Map<String, String> toJson() => {
     'track': title,
     'artist': artist,
     if (album.isNotEmpty) 'album': album,
     if (duration != null) 'duration': '${duration!.inSeconds}',
-  };
-
-  Map<String, String> toJson() => {
-    ...lastfmParameters,
     'isrc': ?isrc,
     if (trackNumber != null) 'trackNumber': '$trackNumber',
   };

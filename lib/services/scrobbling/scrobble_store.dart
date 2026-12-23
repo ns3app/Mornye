@@ -36,12 +36,6 @@ class QueuedScrobble {
   final ScrobbleTrack track;
   final DateTime started;
 
-  /// The Last.fm-compatible `track.scrobble` fields of this listen.
-  Map<String, String> get parameters => {
-    ...track.lastfmParameters,
-    'timestamp': '${started.millisecondsSinceEpoch ~/ 1000}',
-  };
-
   Map<String, Object> toJson() => {
     'id': id,
     'username': username,

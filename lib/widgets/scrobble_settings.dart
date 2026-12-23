@@ -15,8 +15,8 @@ import 'package:mornye/widgets/app_text_field.dart';
 import 'package:mornye/widgets/settings_group.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// The words a scrobbling service's settings use. Last.fm keeps its own
-/// translated strings; other services share strings that name them.
+/// The words a scrobbling service's settings use; the strings name the
+/// service they are shown for.
 class ScrobbleSettingsLabels {
   const ScrobbleSettingsLabels({
     required this.connect,
@@ -31,21 +31,6 @@ class ScrobbleSettingsLabels {
     required this.unavailable,
     required this.rejected,
   });
-
-  factory ScrobbleSettingsLabels.lastfm(AppLocalizations l10n) =>
-      ScrobbleSettingsLabels(
-        connect: l10n.lastfmConnect,
-        connecting: l10n.lastfmConnecting,
-        description: l10n.lastfmDescription,
-        scrobblingDescription: l10n.lastfmScrobblingDescription,
-        nowPlayingDescription: l10n.lastfmNowPlayingDescription,
-        disconnect: l10n.lastfmDisconnect,
-        connectionError: l10n.lastfmConnectionError,
-        storageError: l10n.lastfmStorageError,
-        reauthenticate: l10n.lastfmReauthenticate,
-        unavailable: l10n.lastfmUnavailable,
-        rejected: l10n.lastfmRejected,
-      );
 
   factory ScrobbleSettingsLabels.named(AppLocalizations l10n, String name) =>
       ScrobbleSettingsLabels(

@@ -17,13 +17,11 @@ import 'package:mornye/services/background_favorites.dart';
 import 'package:mornye/services/cover_store.dart';
 import 'package:mornye/services/cast_output.dart';
 import 'package:mornye/services/cast_playback_deck.dart';
-import 'package:mornye/services/discord_presence_service.dart';
 import 'package:mornye/services/history_database.dart';
 import 'package:mornye/services/download_file_recovery.dart';
 import 'package:mornye/services/library_collections_database.dart';
 import 'package:mornye/services/library_database.dart';
 import 'package:mornye/services/listening_statistics.dart';
-import 'package:mornye/services/lastfm/lastfm_service.dart';
 import 'package:mornye/services/listenbrainz/listenbrainz_service.dart';
 import 'package:mornye/services/lock_screen_lyrics.dart';
 import 'package:mornye/services/lyrics_output.dart';
@@ -348,13 +346,10 @@ class MusicPlayerRuntime {
   }) : _settings = settings;
 
   final PlaybackDependencies dependencies;
-  LastfmService? _lastfm, _librefm;
   ListenBrainzService? _listenBrainz;
-  LastfmService get lastfm => _lastfm ??= LastfmService();
-  LastfmService get librefm => _librefm ??= LastfmService.librefm();
   ListenBrainzService get listenBrainz =>
       _listenBrainz ??= ListenBrainzService();
-  List<Scrobbler?> get _createdScrobblers => [_lastfm, _librefm, _listenBrainz];
+  List<Scrobbler?> get _createdScrobblers => [_listenBrainz];
   AutoplayPersonalization? _personalization;
   // What learning observes also teaches [taste] what plays together and
   // [ranker] how much each part of a score counts, and tells
@@ -734,9 +729,8 @@ class MusicPlayerRuntime {
         handler,
         isLoved: (item) => _notification.isLoved(item),
       );
-      DiscordPresenceService.instance.bind(handler);
       // Every service counts the same listen and keeps its own queue.
-      for (final scrobbler in <Scrobbler>[lastfm, librefm, listenBrainz]) {
+      for (final scrobbler in <Scrobbler>[listenBrainz]) {
         scrobbler.bind(
           handler,
           unknownTitle: () => unknownTitle,

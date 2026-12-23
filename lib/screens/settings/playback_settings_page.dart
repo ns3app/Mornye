@@ -46,9 +46,7 @@ import 'package:mornye/widgets/settings_form.dart';
 import 'package:mornye/widgets/settings_form_choice.dart';
 import 'package:mornye/widgets/settings_group.dart';
 import 'package:mornye/widgets/settings_percent_slider.dart';
-import 'package:mornye/widgets/discord_presence_settings.dart';
 import 'package:mornye/widgets/dither_type_choice.dart';
-import 'package:mornye/widgets/lastfm_settings.dart';
 import 'package:mornye/widgets/scrobble_settings.dart';
 import 'package:mornye/widgets/automix_settings.dart';
 import 'package:mornye/widgets/autoplay_randomness_slider.dart';
@@ -923,27 +921,6 @@ class _PlaybackSettingsPageState extends ConsumerState<PlaybackSettingsPage>
                   ),
                 ],
               ],
-            ),
-            const SliverToBoxAdapter(
-              child: SettingsSectionHeader(title: 'Discord'),
-            ),
-            const SliverToBoxAdapter(child: DiscordPresenceSettings()),
-            const SliverToBoxAdapter(
-              child: SettingsSectionHeader(title: 'Last.fm'),
-            ),
-            SliverToBoxAdapter(
-              child: LastfmSettings(
-                service: ref.read(musicPlayerRuntimeProvider).lastfm,
-              ),
-            ),
-            const SliverToBoxAdapter(
-              child: SettingsSectionHeader(title: 'Libre.fm'),
-            ),
-            SliverToBoxAdapter(
-              child: LastfmSettings(
-                service: ref.read(musicPlayerRuntimeProvider).librefm,
-                serviceName: 'Libre.fm',
-              ),
             ),
             const SliverToBoxAdapter(
               child: SettingsSectionHeader(title: 'ListenBrainz'),
