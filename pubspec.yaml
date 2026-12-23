@@ -98,6 +98,10 @@ dependency_overrides:
   # Preserve Android proxy descriptors supplied by network document providers.
   audioplayers_android:
     path: third_party/audioplayers_android
+  # The app's Kotlin relies on this copy's ensureGlobalCallbacksRegistered
+  # API (and its session-handler patches); upstream lacks them.
+  ffmpeg_kit_flutter_new_audio:
+    path: third_party/ffmpeg_kit_flutter_new_audio
 
 hooks:
   user_defines:
