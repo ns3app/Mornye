@@ -29,7 +29,6 @@ Requirements: Flutter 3.50.3 (`.fvmrc`), Android SDK, Android NDK 30.0.16248370,
 ```bash
 dart scripts/gen_l10n.dart
 bash scripts/build_android.sh            # release APK(s)
-bash scripts/build_android.sh --lite     # without the Discord SDK
 ```
 
 Gradle khud `scripts/build_rust_backend.sh android` chala kar Rust library aur Kotlin

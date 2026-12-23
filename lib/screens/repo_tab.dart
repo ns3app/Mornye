@@ -202,9 +202,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
               titleTrailing: titleTrailing,
               // A 48 pt button, a 6 pt gap and the 56 pt avatar.
               titleTrailingWidth: onTitleLine && hasRegistryUrl ? 110 : null,
-              actions: [
-                if (!onTitleLine) ?repositories,
-              ],
+              actions: [if (!onTitleLine) ?repositories],
             ),
             AppRefreshIndicator.sliver(),
 
@@ -235,24 +233,24 @@ class _RepoTabState extends ConsumerState<RepoTab> {
                 ),
               ),
 
-                SliverToBoxAdapter(
-                  child: _CategoryChipRow(
-                    edge: edge,
-                    children: [
-                      for (final (category, label) in categories)
-                        _CategoryChip(
-                          label: label,
-                          icon: category == null
-                              ? Icons.apps
-                              : _getCategoryIcon(category),
-                          isSelected: selectedCategory == category,
-                          onTap: () => ref
-                              .read(repoProvider.notifier)
-                              .setCategory(category),
-                        ),
-                    ],
-                  ),
+              SliverToBoxAdapter(
+                child: _CategoryChipRow(
+                  edge: edge,
+                  children: [
+                    for (final (category, label) in categories)
+                      _CategoryChip(
+                        label: label,
+                        icon: category == null
+                            ? Icons.apps
+                            : _getCategoryIcon(category),
+                        isSelected: selectedCategory == category,
+                        onTap: () => ref
+                            .read(repoProvider.notifier)
+                            .setCategory(category),
+                      ),
+                  ],
                 ),
+              ),
 
               if (isLoading && extensions.isEmpty)
                 SliverToBoxAdapter(child: _RepoListSkeleton(edge: edge))
@@ -266,7 +264,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
                     colorScheme: colorScheme,
                   ),
                 )
-              ...[
+              else ...[
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(edge, 8, edge, 8),
@@ -282,12 +280,12 @@ class _RepoTabState extends ConsumerState<RepoTab> {
                 ),
 
                 _extensionList(
-                    context,
-                    filteredExtensions,
-                    edge: edge,
-                    downloadingId: downloadingId,
-                    showRepository: showRepository,
-                  ),
+                  context,
+                  filteredExtensions,
+                  edge: edge,
+                  downloadingId: downloadingId,
+                  showRepository: showRepository,
+                ),
 
                 const SliverToBoxAdapter(child: SizedBox(height: 16)),
               ],
@@ -344,7 +342,6 @@ class _RepoTabState extends ConsumerState<RepoTab> {
       ),
     );
   }
-
 
   Widget _buildSetupRepoState(
     BuildContext context,

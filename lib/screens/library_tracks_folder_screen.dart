@@ -539,7 +539,7 @@ class _LibraryTracksFolderScreenState
               });
             },
           )
-        if (rowHistory != null)
+        else if (rowHistory != null)
           SliverPadding(
             padding: EdgeInsets.symmetric(
               horizontal: wideListInset(context),

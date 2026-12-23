@@ -117,6 +117,7 @@ Future<void> showBatchConvertSheet(
   // the root Navigator's context before doing so; it remains mounted for the
   // sheet, the confirmation dialog, progress updates, and the final snackbar.
   final modalContext = Navigator.of(context, rootNavigator: true).context;
+  final container = ProviderScope.containerOf(modalContext, listen: false);
 
   // Resolve localized strings up front; the builder must not look up
   // Localizations via a possibly deactivated context.
